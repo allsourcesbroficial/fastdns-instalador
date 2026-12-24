@@ -1,0 +1,60 @@
+FASTDNS COM SSH - INSTALADOR + GERENCIADOR PELO GITHUB
+Autor: @VEM_BRABO
+
+O QUE E
+FastDNS e o nome usado para o tunel DNS com SSH.
+No instalador oficial HTTP Tweak Server Installer, a rota se chama slowdns-ssh e o motor e o DNSTT.
+Este script instala somente a rota slowdns-ssh, com interface premium no terminal.
+Depois de instalar, ele cria o comando fastdns na VPS para gerenciar na mesma interface.
+
+ANTES - PARTE MANUAL
+Crie no painel do seu dominio, com proxy desligado:
+Registro A, nome vpn, valor IP da VPS
+Registro A, nome ns, valor IP da VPS
+Registro NS, nome fastdns, valor ns.seudominio.com
+Libere no firewall do provedor da VPS:
+53 UDP
+53 TCP
+
+INSTALAR - UM COMANDO NA VPS
+Troque seudominio.com pelo seu dominio real:
+
+curl -fsSL "https://raw.githubusercontent.com/allsourcesbroficial/fastdns-instalador/main/instalar-fastdns.sh" -o /tmp/instalar-fastdns.sh && sudo bash /tmp/instalar-fastdns.sh --dominio seudominio.com
+
+O comando baixa o script do GitHub e abre a instalacao.
+Ele mostra o plano, pede confirmacao e instala tudo sozinho.
+No fim, exporta os perfis do cliente em pasta protegida, sem mostrar a senha na tela.
+
+MENU PRINCIPAL
+Sem dominio no comando, abre o menu:
+1 Instalar
+2 Simular
+3 Gerenciar
+4 Ajuda
+0 Sair
+
+GERENCIAR DEPOIS DE INSTALAR
+Digite na VPS:
+
+fastdns
+
+Abre a tela GERENCIAR FASTDNS:
+1 Estado do servidor
+2 Reiniciar a rota
+3 Exportar perfis do cliente
+4 Trocar usuario e gerar nova senha
+5 Atualizar o servidor
+6 Ver o registro do instalador
+7 Desativar a rota
+0 Sair
+
+SIMULAR SEM ALTERAR NADA
+
+curl -fsSL "https://raw.githubusercontent.com/allsourcesbroficial/fastdns-instalador/main/instalar-fastdns.sh" -o /tmp/instalar-fastdns.sh && bash /tmp/instalar-fastdns.sh --dominio seudominio.com --simular
+
+AVISOS
+O arquivo exportado contem a senha do tunel. Nao poste em grupo publico.
+Trocar a senha invalida a antiga na hora. Atualize o aplicativo depois.
+Rodar o instalador de novo com a rota funcionando nao reinstala: so confere e exporta copia nova.
+
+Autor: @VEM_BRABO
